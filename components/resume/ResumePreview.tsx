@@ -47,6 +47,19 @@ export const DEFAULT_SECTION_ORDER = [
   'education', 'experience', 'skills', 'awards', 'certificates', 'projects', 'volunteer', 'publications',
 ];
 
+// Theme accents are picked for white paper and turn unreadable on the two dark
+// layouts, so those use a lighter shade of the same hue.
+const ON_DARK: Record<ThemeId, string> = {
+  indigo: '#a5b4fc',
+  navy: '#93c5fd',
+  forest: '#86efac',
+  teal: '#5eead4',
+  crimson: '#fca5a5',
+  amber: '#fcd34d',
+  rose: '#fda4af',
+  slate: '#cbd5e1',
+};
+
 // Colour object consumed by the layout render functions. Built from the theme
 // so any theme can drive any layout (colour is fully decoupled from layout).
 type CC = { bg: string; accent: string; light: string };
@@ -68,8 +81,8 @@ export function ResumePreview(props: ResumePreviewProps) {
       case 'classic':        return <ClassicVariant accent={theme.accent} {...rest} />;
       case 'minimal':        return <MinimalVariant accent={theme.accent} light={theme.light} {...rest} />;
       case 'sidebar':        return <SidebarTemplate accent={theme.accent} gradient={theme.gradient} {...rest} />;
-      case 'dark':           return <DarkTemplate accent={theme.accent} {...rest} />;
-      case 'tech':           return <TechTemplate accent={theme.accent} {...rest} />;
+      case 'dark':           return <DarkTemplate accent={ON_DARK[theme.id]} {...rest} />;
+      case 'tech':           return <TechTemplate accent={ON_DARK[theme.id]} {...rest} />;
       case 'academic':       return <AcademicTemplate accent={theme.accent} {...rest} />;
       case 'compact':        return <CompactTemplate accent={theme.accent} {...rest} />;
       default:               return <ModernColor c={cc} {...rest} />;
@@ -921,9 +934,9 @@ function SidebarTemplate({ accent, gradient, personal, education, experience, sk
 // ═══════════════════════════════════════════════════════════════════
 // 6. DARK TEMPLATE
 // ═══════════════════════════════════════════════════════════════════
-function DarkTemplate({ accent, personal, education, experience, skills, awards, certificates, projects, publications }: { accent: string } & TP) {
+function DarkTemplate({ accent, personal, education, experience, skills, awards, certificates, projects, volunteer, publications }: { accent: string } & TP) {
   const { yourName } = useContext(PreviewLabels);
-  const BG = '#0f0f1a', CARD = '#1a1a2e', ACC = accent, MUT = '#64748b', SUB = '#94a3b8', TXT = '#e2e8f0';
+  const BG = '#0f0f1a', CARD = '#1a1a2e', ACC = accent, MUT = '#94a3b8', SUB = '#b6c2d3', TXT = '#e2e8f0';
   const sh = (title: string) => (
     <div style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: ACC, marginBottom: 10, marginTop: 20, paddingBottom: 4, borderBottom: `1px solid #1e1e3a` }}>{title}</div>
   );
@@ -939,7 +952,7 @@ function DarkTemplate({ accent, personal, education, experience, skills, awards,
               </div>
           }
           <div>
-            <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0, background: `linear-gradient(90deg,${ACC},#a855f7)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+            <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0, color: ACC }}>
               {personal.fullName || yourName}
             </h1>
             {personal.fullNameKorean && <div style={{ color: SUB, fontSize: 12 }}>{personal.fullNameKorean}</div>}
@@ -963,7 +976,7 @@ function DarkTemplate({ accent, personal, education, experience, skills, awards,
                   <span>{sk.name}</span>
                   <span style={{ color: MUT, fontSize: 9 }}>{LEVEL[sk.level]}</span>
                 </div>
-                <div style={{ width: '100%', height: 2, background: '#1e1e3a', borderRadius: 2, marginTop: 2 }}>
+                <div style={{ width: '100%', height: 2, background: '#34345a', borderRadius: 2, marginTop: 2 }}>
                   <div style={{ width: `${{ beginner: 25, intermediate: 50, advanced: 75, expert: 95 }[sk.level]}%`, height: '100%', background: ACC, borderRadius: 2 }} />
                 </div>
               </div>
@@ -1013,6 +1026,17 @@ function DarkTemplate({ accent, personal, education, experience, skills, awards,
                 <div key={proj.id}>
                   <div style={s.row()}><div><div style={{ fontWeight: 600, color: TXT }}>{proj.title}</div><div style={{ color: SUB }}>{proj.role}{proj.technologies ? ` · ${proj.technologies}` : ''}</div></div><span style={{ color: MUT, whiteSpace: 'nowrap', marginLeft: 8 }}>{proj.startDate}{proj.current ? ' — 현재' : proj.endDate ? ` — ${proj.endDate}` : ''}</span></div>
                   {proj.description && <div style={{ color: SUB, marginTop: 4 }}>{proj.description}</div>}
+                </div>
+              ))}
+            </div>
+          </>}
+          {volunteer.some((v) => v.organization) && <>
+            {sh('봉사활동')}
+            <div style={s.col(8)}>
+              {volunteer.filter((v) => v.organization).map((vol) => (
+                <div key={vol.id}>
+                  <div style={s.row()}><div><div style={{ fontWeight: 600, color: TXT }}>{vol.role}</div><div style={{ color: SUB }}>{vol.organization}</div></div><span style={{ color: MUT, whiteSpace: 'nowrap', marginLeft: 8 }}>{vol.startDate} — {vol.current ? '현재' : vol.endDate}</span></div>
+                  {vol.description && <div style={{ color: SUB, marginTop: 4 }}>{vol.description}</div>}
                 </div>
               ))}
             </div>
