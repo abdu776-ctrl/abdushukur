@@ -94,6 +94,17 @@ const s = {
   bold:  { fontWeight: 600, color: '#1f2937' } as React.CSSProperties,
 };
 
+/** Skill levels as printed. The document is Korean, so this does not follow the interface language. */
+const LEVEL: Record<Skill['level'], string> = {
+  beginner: '초급',
+  intermediate: '중급',
+  advanced: '고급',
+  expert: '전문가',
+};
+
+/** 'General' is the builder's internal default, not something the applicant wrote. */
+const hasCategory = (skill: Skill) => Boolean(skill.category) && skill.category !== 'General';
+
 function Bar({ level, color }: { level: Skill['level']; color: string }) {
   const w = { beginner: 25, intermediate: 50, advanced: 75, expert: 95 };
   return (
@@ -148,7 +159,7 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
                 <div key={sk.id}>
                   <div style={s.row()}>
                     <span style={{ fontWeight: 500, color: '#374151' }}>{sk.name || 'Skill'}</span>
-                    <span style={{ ...s.muted, fontSize: 9, textTransform: 'capitalize' }}>{sk.level}</span>
+                    <span style={{ ...s.muted, fontSize: 9 }}>{LEVEL[sk.level]}</span>
                   </div>
                   <Bar level={sk.level} color={c.accent} />
                 </div>
@@ -399,8 +410,10 @@ function KoreanForm({ accent, light, hasPhoto, personal, education, experience, 
               {skills.map((sk) => (
                 <tr key={sk.id}>
                   <td style={{ border, padding: '5px 8px', width: '35%' }}>{sk.name}</td>
-                  <td style={{ border, padding: '5px 8px', textTransform: 'capitalize' }}>{sk.level}</td>
-                  <td style={{ border, padding: '5px 8px' }}>{sk.category}</td>
+                  <td style={{ border, padding: '5px 8px' }}>{LEVEL[sk.level]}</td>
+                  {skills.some(hasCategory) && (
+                    <td style={{ border, padding: '5px 8px' }}>{hasCategory(sk) ? sk.category : ''}</td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -800,7 +813,7 @@ function SidebarTemplate({ accent, gradient, personal, education, experience, sk
               <div key={sk.id}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, marginBottom: 2 }}>
                   <span>{sk.name}</span>
-                  <span style={{ opacity: 0.65, fontSize: 9 }}>{sk.level}</span>
+                  <span style={{ opacity: 0.65, fontSize: 9 }}>{LEVEL[sk.level]}</span>
                 </div>
                 <div style={{ width: '100%', height: 3, background: 'rgba(255,255,255,0.2)', borderRadius: 2 }}>
                   <div style={{ width: `${{ beginner: 25, intermediate: 50, advanced: 75, expert: 95 }[sk.level]}%`, height: '100%', background: '#fff', borderRadius: 2 }} />
@@ -948,7 +961,7 @@ function DarkTemplate({ accent, personal, education, experience, skills, awards,
               <div key={sk.id}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', color: TXT, fontSize: 10 }}>
                   <span>{sk.name}</span>
-                  <span style={{ color: MUT, fontSize: 9 }}>{sk.level}</span>
+                  <span style={{ color: MUT, fontSize: 9 }}>{LEVEL[sk.level]}</span>
                 </div>
                 <div style={{ width: '100%', height: 2, background: '#1e1e3a', borderRadius: 2, marginTop: 2 }}>
                   <div style={{ width: `${{ beginner: 25, intermediate: 50, advanced: 75, expert: 95 }[sk.level]}%`, height: '100%', background: ACC, borderRadius: 2 }} />
@@ -1047,7 +1060,7 @@ function TechTemplate({ accent, personal, education, experience, skills, awards,
               <div key={sk.id} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ color: GRN, fontSize: 9 }}>▸</span>
                 <span style={{ color: TXT, fontSize: 10 }}>{sk.name}</span>
-                <span style={{ color: MUT, fontSize: 8, marginLeft: 'auto' }}>{sk.level.slice(0, 3).toUpperCase()}</span>
+                <span style={{ color: MUT, fontSize: 8, marginLeft: 'auto' }}>{LEVEL[sk.level]}</span>
               </div>
             ))}
           </div>
@@ -1294,7 +1307,7 @@ function CompactTemplate({ accent, personal, education, experience, skills, awar
             {skills.map((sk) => (
               <div key={sk.id} style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: '#374151' }}>{sk.name}</span>
-                <span style={{ color: '#9ca3af', fontSize: 8 }}>{sk.level.slice(0, 3)}</span>
+                <span style={{ color: '#9ca3af', fontSize: 8 }}>{LEVEL[sk.level]}</span>
               </div>
             ))}
           </div>
