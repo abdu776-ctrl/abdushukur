@@ -37,6 +37,9 @@ until someone lost work.
 | fill from the career profile | A button that looks like a feature and does nothing — also already had once |
 | it never overwrites what you typed | The fill turning into data loss |
 | delete buttons say what they delete | Five icon-only buttons a screen reader cannot tell apart |
+| save, Word and PDF stay on screen | Export buttons pushed off a phone screen by a longer translation |
+| the assistant shows bold text | Raw `**` markers in the first message a visitor reads |
+| the 3D scene stays inside the page | Decoration that breaks a phone layout, or moves for people who asked it not to |
 
 ## What is not covered
 

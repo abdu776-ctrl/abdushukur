@@ -364,8 +364,8 @@ export function CoverLetterBuilder() {
         {draftBlocked && <DraftWarning />}
 
         {/* Actions bar */}
-        <div className="flex items-center gap-3 p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
-          <div className="flex-1 text-sm text-gray-500 dark:text-gray-400">
+        <div className="flex flex-wrap items-center gap-3 p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
+          <div className="flex-1 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
             {t('total')}: <span className="font-medium text-gray-900 dark:text-white">{totalChars}</span> {t('characters')}
           </div>
           <Button variant="secondary" size="sm" icon={<BookOpen className="w-4 h-4" />} onClick={() => setShowIntro(true)}>

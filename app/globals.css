@@ -356,3 +356,93 @@
     background: #fff !important;
   }
 }
+
+/* ── 3D home page ─────────────────────────────────────────────────
+   Plain CSS transforms, no WebGL: text stays sharp and phones stay cool.
+   --rx / --ry are set by ResumeScene and Tilt. */
+@layer components {
+  .scene {
+    --w: 370px;
+    position: relative;
+    height: calc(var(--w) * 1.5);
+    perspective: 1500px;
+    pointer-events: none;
+  }
+
+  .scene-stage {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(7deg + var(--rx, 0deg))) rotateY(calc(-12deg + var(--ry, 0deg)));
+    transition: transform 0.35s ease-out;
+    animation: scene-drift 9s ease-in-out infinite;
+  }
+
+  .scene-sheet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Laid out at twice the size and shown at half (the 0.5 in --at), because browsers
+       draw moving 3D layers at normal resolution and small text would look blurred. */
+    width: calc(var(--w) * 2);
+    height: calc(var(--w) * 2.76);
+    margin-left: calc(var(--w) * -1);
+    margin-top: calc(var(--w) * -1.38);
+    transform: var(--at) scale(0.5);
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    /* The first shadows are the edge of the paper stack, the last one falls on the sheet behind. */
+    box-shadow: 2px 2px 0 #d9dbe6, 4px 4px 0 #cfd2e0, 6px 6px 0 #c5c9da, 0 80px 120px -40px rgb(30 27 75 / 0.38);
+  }
+
+  .scene-front  { --at: translate3d(0, 0, 90px); }
+  .scene-middle { --at: translate3d(19%, -2.5%, -50px) rotateZ(5deg); }
+  .scene-back   { --at: translate3d(-21%, -3%, -120px) rotateZ(-5deg); }
+
+  .scene-paper {
+    width: 595px;
+    zoom: calc(740 / 595);
+  }
+
+  .tilt {
+    transform-style: preserve-3d;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s ease-out;
+  }
+
+  .tilt-pop {
+    transform: translateZ(36px);
+  }
+
+  /* A solid button-like block: the side faces are stacked shadows. */
+  .block-3d {
+    box-shadow: 0 1px 0 #4338ca, 0 2px 0 #4338ca, 0 3px 0 #3f35bd, 0 4px 0 #3b31b0, 0 5px 0 #372da3, 0 6px 0 #312e81,
+      0 16px 24px -8px rgb(49 46 129 / 0.5);
+  }
+
+  @media (min-width: 1024px) and (max-width: 1439px) {
+    .scene { --w: 300px; }
+    .scene-paper { zoom: calc(600 / 595); }
+    .scene-stage { left: -8%; right: 8%; }
+  }
+
+  @media (max-width: 639px) {
+    .scene { --w: 238px; }
+    .scene-paper { zoom: calc(476 / 595); }
+    .scene-middle { --at: translate3d(10%, -3.5%, -40px) rotateZ(4deg); }
+    .scene-back { --at: translate3d(-10%, -4%, -110px) rotateZ(-5deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene-stage { animation: none; transition: none; transform: rotateX(7deg) rotateY(-12deg); }
+    .tilt { transform: none; }
+    .tilt-pop { transform: none; }
+  }
+}
+
+/* `translate` and `rotate` are separate from `transform`, so drifting adds to the mouse turn. */
+@keyframes scene-drift {
+  0%, 100% { translate: 0 -5px; }
+  50% { translate: 0 9px; }
+}

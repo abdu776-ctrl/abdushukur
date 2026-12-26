@@ -228,6 +228,13 @@ export function AIChat() {
     }
   }
 
+  /** Turns **text** into bold, leaving the rest of the line as it is. */
+  function formatBold(text: string) {
+    return text.split(/\*\*(.*?)\*\*/g).map((part, j) =>
+      j % 2 === 1 ? <strong key={j} className="text-gray-900 dark:text-white font-semibold">{part}</strong> : part
+    );
+  }
+
   function formatMessage(content: string) {
     const lines = content.split('\n');
     return lines.map((line, i) => {
@@ -235,21 +242,13 @@ export function AIChat() {
         return <p key={i} className="font-semibold text-gray-900 dark:text-white mb-1">{line.slice(2, -2)}</p>;
       }
       if (line.startsWith('• ')) {
-        return <p key={i} className="flex items-start gap-2 mb-1 text-gray-700 dark:text-gray-300"><span className="text-indigo-500 flex-shrink-0 mt-1">•</span>{line.slice(2)}</p>;
+        return <p key={i} className="flex items-start gap-2 mb-1 text-gray-700 dark:text-gray-300"><span className="text-indigo-500 flex-shrink-0 mt-1">•</span><span className="min-w-0">{formatBold(line.slice(2))}</span></p>;
       }
       if (line.startsWith('💡')) {
         return <p key={i} className="mt-2 text-sm text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 rounded-lg p-2">{line}</p>;
       }
       if (line === '') return <br key={i} />;
-      // Bold inline
-      const boldParts = line.split(/\*\*(.*?)\*\*/g);
-      return (
-        <p key={i} className="text-gray-700 dark:text-gray-300 mb-0.5">
-          {boldParts.map((part, j) =>
-            j % 2 === 1 ? <strong key={j} className="text-gray-900 dark:text-white font-semibold">{part}</strong> : part
-          )}
-        </p>
-      );
+      return <p key={i} className="text-gray-700 dark:text-gray-300 mb-0.5">{formatBold(line)}</p>;
     });
   }
 

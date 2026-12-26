@@ -374,3 +374,58 @@ describe('accessibility', () => {
     });
   });
 });
+
+describe('layout', () => {
+  test('save, Word and PDF stay on screen in every language', { timeout: 90_000 }, async () => {
+    await withPage(async (page) => {
+      for (const path of ['resume', 'cover-letter']) {
+        for (const locale of LOCALES) {
+          for (const width of [360, 1024, 1280]) {
+            await page.setViewportSize({ width, height: 800 });
+            await page.goto(`${BASE}/${locale}/${path}`, { waitUntil: 'load' });
+            const pdf = page.locator('main button:has-text("PDF")').first();
+            await pdf.waitFor({ state: 'attached' });
+            const overflow = await pdf.evaluate((button) => {
+              const bar = button.parentElement;
+              const inner = bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight);
+              return Math.max(...[...bar.children].map((el) => el.getBoundingClientRect().right)) - inner;
+            });
+            assert.ok(overflow <= 1, `/${locale}/${path} at ${width}px: buttons stick out by ${Math.round(overflow)}px`);
+          }
+        }
+      }
+    });
+  });
+
+  test('the 3D scene loads, stays inside the page, and rests for reduced motion', { timeout: 90_000 }, async () => {
+    await withPage(async (page) => {
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      for (const locale of LOCALES) {
+        for (const width of [360, 1024, 1440]) {
+          await page.setViewportSize({ width, height: 800 });
+          await page.goto(`${BASE}/${locale}`, { waitUntil: 'load' });
+          await page.locator('.scene-front', { hasText: '아지즈 카리모프' }).waitFor({ state: 'attached' });
+          const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+          assert.ok(extra <= 0, `/${locale} at ${width}px scrolls sideways by ${extra}px`);
+        }
+      }
+      assert.deepEqual(errors, [], 'no script errors, hydration included');
+
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const animation = await page.locator('.scene-stage').evaluate((el) => getComputedStyle(el).animationName);
+      assert.equal(animation, 'none');
+    });
+  });
+
+  test('the assistant shows bold text, not asterisks', { timeout: 90_000 }, async () => {
+    await withPage(async (page) => {
+      for (const locale of LOCALES) {
+        await page.goto(`${BASE}/${locale}/ai-assistant`, { waitUntil: 'load' });
+        await page.locator('main p').filter({ hasText: '•' }).first().waitFor();
+        const text = await page.locator('main').innerText();
+        assert.ok(!text.includes('**'), `/${locale}/ai-assistant shows raw ** markers`);
+      }
+    });
+  });
+});

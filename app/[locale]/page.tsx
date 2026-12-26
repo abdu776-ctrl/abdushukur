@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { DemoVideo } from '@/components/DemoVideo';
+import { ResumeScene } from '@/components/home/ResumeScene';
+import { Tilt } from '@/components/home/Tilt';
 import { FlagBadge } from '@/components/ui/FlagBadge';
 import {
   Sparkles,
@@ -160,7 +162,8 @@ export default async function HomePage({ params }: HomePageProps) {
           }}
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+        <div className="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+          <div className="text-center lg:text-left min-w-0">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-400 text-sm font-medium mb-8 animate-fade-in">
             <Sparkles className="w-4 h-4" />
@@ -168,7 +171,7 @@ export default async function HomePage({ params }: HomePageProps) {
           </div>
 
           {/* Title */}
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-gray-900 dark:text-white mb-6 animate-slide-up">
+          <h1 className="text-4xl sm:text-6xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-gray-900 dark:text-white mb-6 animate-slide-up">
             {t('home.hero.title').split(' ').map((word, i, arr) =>
               i >= arr.length - 2 ? (
                 <span key={i} className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
@@ -181,12 +184,12 @@ export default async function HomePage({ params }: HomePageProps) {
           </h1>
 
           {/* Subtitle */}
-          <p className="max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-400 mb-10 leading-relaxed animate-slide-up">
+          <p className="max-w-2xl mx-auto lg:mx-0 text-lg xl:text-xl text-gray-600 dark:text-gray-400 mb-10 leading-relaxed animate-slide-up">
             {t('home.hero.subtitle')}
           </p>
 
           {/* CTA buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fade-in">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 mb-16 animate-fade-in">
             {/* The builder works without an account — the primary button now
                 goes straight there. Sending first-time visitors to a sign-up
                 form hid the one thing they came to see. */}
@@ -205,16 +208,21 @@ export default async function HomePage({ params }: HomePageProps) {
             </Link>
           </div>
 
-          <p className="text-sm text-gray-500 dark:text-gray-500 -mt-12 mb-16 animate-fade-in">
+          <p className="text-sm text-gray-500 dark:text-gray-500 -mt-12 animate-fade-in">
             {t('home.hero.ctaNoAccount')}
           </p>
+          </div>
+
+          <div className="lg:row-span-2">
+            <ResumeScene label={t('home.templates.title')} />
+          </div>
 
           {/* Trusted by */}
-          <div className="animate-fade-in">
+          <div className="text-center lg:text-left animate-fade-in">
             <p className="text-sm text-gray-500 dark:text-gray-500 mb-4">
               {t('home.hero.trustedBy')}
             </p>
-            <div className="flex items-center justify-center gap-6 flex-wrap">
+            <div className="flex items-center justify-center lg:justify-start gap-3 flex-wrap">
               {nationalities.map((n) => (
                 <div
                   key={n.key}
@@ -243,11 +251,11 @@ export default async function HomePage({ params }: HomePageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, i) => (
-              <div
+              <Tilt
                 key={i}
-                className="group relative p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
+                className="group relative p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 hover:shadow-xl"
               >
-                <div className={`w-12 h-12 rounded-xl ${feature.bg} flex items-center justify-center mb-4`}>
+                <div className={`tilt-pop w-12 h-12 rounded-xl ${feature.bg} flex items-center justify-center mb-4`}>
                   <span className={feature.iconColor}>{feature.icon}</span>
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
@@ -259,7 +267,7 @@ export default async function HomePage({ params }: HomePageProps) {
                 <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
                   <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${feature.color} opacity-[0.03]`} />
                 </div>
-              </div>
+              </Tilt>
             ))}
           </div>
         </div>
@@ -281,7 +289,7 @@ export default async function HomePage({ params }: HomePageProps) {
             {steps.map((step, i) => (
               <div key={i} className="relative text-center">
                 <div className="relative w-16 h-16 mx-auto mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                  <div className="w-16 h-16 rounded-2xl block-3d bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center text-white">
                     {step.icon}
                   </div>
                   <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-gray-900 dark:bg-white border-2 border-white dark:border-gray-900 flex items-center justify-center">
@@ -375,16 +383,16 @@ export default async function HomePage({ params }: HomePageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {audience.map((a, i) => (
-              <div
+              <Tilt
                 key={i}
-                className="relative p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
+                className="relative p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:shadow-xl"
               >
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${a.color} flex items-center justify-center text-white mb-4 shadow-lg`}>
+                <div className={`tilt-pop w-14 h-14 rounded-2xl bg-gradient-to-br ${a.color} flex items-center justify-center text-white mb-4 shadow-lg`}>
                   {a.icon}
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{a.title}</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{a.desc}</p>
-              </div>
+              </Tilt>
             ))}
           </div>
         </div>
@@ -399,7 +407,7 @@ export default async function HomePage({ params }: HomePageProps) {
                 <Star className="w-3.5 h-3.5" />
                 {t('home.templates.badge')}
               </div>
-              <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
                 {t('home.templates.title')}
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
@@ -430,7 +438,7 @@ export default async function HomePage({ params }: HomePageProps) {
             </div>
 
             {/* Mock resume preview */}
-            <div className="relative">
+            <Tilt className="relative" max={10}>
               <div className="rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-2xl overflow-hidden">
                 {/* Resume header */}
                 <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 flex items-center gap-4">
@@ -465,10 +473,10 @@ export default async function HomePage({ params }: HomePageProps) {
                 </div>
               </div>
               {/* Floating badge */}
-              <div className="absolute -top-4 -right-4 px-4 py-2 rounded-xl bg-green-500 text-white text-sm font-semibold shadow-lg">
+              <div className="tilt-pop absolute -top-4 right-2 sm:-right-4 px-4 py-2 rounded-xl bg-green-500 text-white text-sm font-semibold shadow-lg">
                 ✓ {t('home.templates.standardBadge')}
               </div>
-            </div>
+            </Tilt>
           </div>
         </div>
       </section>

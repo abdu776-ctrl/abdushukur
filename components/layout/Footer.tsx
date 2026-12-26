@@ -83,7 +83,7 @@ export async function Footer({ locale }: { locale: string }) {
           <p className="text-sm text-gray-600">
             {t('footer.copyright', { year: currentYear })}
           </p>
-          <div className="flex items-center gap-6 text-sm">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
             <Link href={`/${locale}/privacy`} className="hover:text-white transition-colors">
               {t('legal.privacy.title')}
             </Link>
