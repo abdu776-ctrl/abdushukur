@@ -153,12 +153,12 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
         {/* Left sidebar */}
         <div style={s.col(20)}>
           {skills.length > 0 && <div>
-            {sh('Skills')}
+            {sh('보유 기술')}
             <div style={s.col(8)}>
               {skills.map((sk) => (
                 <div key={sk.id}>
                   <div style={s.row()}>
-                    <span style={{ fontWeight: 500, color: '#374151' }}>{sk.name || 'Skill'}</span>
+                    <span style={{ fontWeight: 500, color: '#374151' }}>{sk.name || '기술'}</span>
                     <span style={{ ...s.muted, fontSize: 9 }}>{LEVEL[sk.level]}</span>
                   </div>
                   <Bar level={sk.level} color={c.accent} />
@@ -168,7 +168,7 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
           </div>}
 
           {certificates.some((x) => x.name) && <div>
-            {sh('Certificates')}
+            {sh('자격증')}
             <div style={s.col(6)}>
               {certificates.filter((x) => x.name).map((cert) => (
                 <div key={cert.id}>
@@ -181,7 +181,7 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
           </div>}
 
           {awards.some((x) => x.title) && <div>
-            {sh('Awards')}
+            {sh('수상')}
             <div style={s.col(6)}>
               {awards.filter((x) => x.title).map((a) => (
                 <div key={a.id}>
@@ -193,7 +193,7 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
           </div>}
 
           {(personal.dateOfBirth || personal.nationality) && <div>
-            {sh('Details')}
+            {sh('인적 사항')}
             <div style={{ ...s.col(4), ...s.sub }}>
               {personal.dateOfBirth && <span>📅 {personal.dateOfBirth}</span>}
               {personal.nationality && <span>🌍 {personal.nationality}</span>}
@@ -204,7 +204,7 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
         {/* Right main */}
         <div style={s.col(20)}>
           {education.some((e) => e.institution) && <div>
-            {sh('Education')}
+            {sh('학력')}
             <div style={s.col(10)}>
               {education.filter((e) => e.institution).map((edu) => (
                 <div key={edu.id}>
@@ -213,16 +213,16 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
                       <div style={s.bold}>{edu.institution}</div>
                       <div style={s.sub}>{edu.degree}{edu.field && ` — ${edu.field}`}</div>
                     </div>
-                    <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{edu.startDate} — {edu.endDate || 'Present'}</span>
+                    <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{edu.startDate} — {edu.endDate || '현재'}</span>
                   </div>
-                  {edu.gpa && <div style={s.muted}>GPA: {edu.gpa}</div>}
+                  {edu.gpa && <div style={s.muted}>학점: {edu.gpa}</div>}
                 </div>
               ))}
             </div>
           </div>}
 
           {experience.some((e) => e.company) && <div>
-            {sh('Experience')}
+            {sh('경력')}
             <div style={s.col(12)}>
               {experience.filter((e) => e.company).map((exp) => (
                 <div key={exp.id}>
@@ -231,7 +231,7 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
                       <div style={s.bold}>{exp.position}</div>
                       <div style={s.sub}>{exp.company}</div>
                     </div>
-                    <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{exp.startDate} — {exp.current ? 'Present' : exp.endDate}</span>
+                    <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{exp.startDate} — {exp.current ? '현재' : exp.endDate}</span>
                   </div>
                   {exp.description && <div style={{ ...s.sub, marginTop: 4 }}>{exp.description}</div>}
                 </div>
@@ -240,7 +240,7 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
           </div>}
 
           {projects.some((p) => p.title) && <div>
-            {sh('Projects')}
+            {sh('프로젝트')}
             <div style={s.col(10)}>
               {projects.filter((p) => p.title).map((proj) => (
                 <div key={proj.id}>
@@ -250,7 +250,7 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
                       <div style={s.sub}>{proj.role}</div>
                       {proj.technologies && <div style={{ ...s.muted, fontSize: 9 }}>{proj.technologies}</div>}
                     </div>
-                    <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{proj.startDate}{proj.endDate || proj.current ? ` — ${proj.current ? 'Present' : proj.endDate}` : ''}</span>
+                    <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{proj.startDate}{proj.endDate || proj.current ? ` — ${proj.current ? '현재' : proj.endDate}` : ''}</span>
                   </div>
                   {proj.description && <div style={{ ...s.sub, marginTop: 4 }}>{proj.description}</div>}
                   {proj.url && <div style={{ color: c.accent, fontSize: 9, marginTop: 2 }}>{proj.url}</div>}
@@ -260,7 +260,7 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
           </div>}
 
           {volunteer.some((v) => v.organization) && <div>
-            {sh('Volunteer')}
+            {sh('봉사활동')}
             <div style={s.col(8)}>
               {volunteer.filter((v) => v.organization).map((vol) => (
                 <div key={vol.id} style={s.row()}>
@@ -268,14 +268,14 @@ function ModernColor({ c, personal, education, experience, skills, awards, certi
                     <div style={s.bold}>{vol.role}</div>
                     <div style={s.sub}>{vol.organization}</div>
                   </div>
-                  <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{vol.startDate} — {vol.current ? 'Present' : vol.endDate}</span>
+                  <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{vol.startDate} — {vol.current ? '현재' : vol.endDate}</span>
                 </div>
               ))}
             </div>
           </div>}
 
           {publications.some((p) => p.title) && <div>
-            {sh('Publications')}
+            {sh('논문 및 출판')}
             <div style={s.col(8)}>
               {publications.filter((p) => p.title).map((pub) => (
                 <div key={pub.id}>
@@ -573,60 +573,60 @@ function ClassicVariant({ accent, personal, education, experience, skills, award
       </div>
 
       {[
-        education.some((e) => e.institution) && { id: 'education', title: 'Education', content: education.filter((e) => e.institution).map((edu) => (
+        education.some((e) => e.institution) && { id: 'education', title: '학력', content: education.filter((e) => e.institution).map((edu) => (
           <div key={edu.id} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-            <div><div style={{ fontWeight: 600 }}>{edu.institution}</div><div style={s.sub}>{edu.degree}{edu.field && `, ${edu.field}`}{edu.gpa && ` · GPA ${edu.gpa}`}</div></div>
-            <span style={s.muted}>{edu.startDate} – {edu.endDate || 'Present'}</span>
+            <div><div style={{ fontWeight: 600 }}>{edu.institution}</div><div style={s.sub}>{edu.degree}{edu.field && `, ${edu.field}`}{edu.gpa && ` · 학점 ${edu.gpa}`}</div></div>
+            <span style={s.muted}>{edu.startDate} – {edu.endDate || '현재'}</span>
           </div>
         ))},
-        experience.some((e) => e.company) && { id: 'experience', title: 'Experience', content: experience.filter((e) => e.company).map((exp) => (
+        experience.some((e) => e.company) && { id: 'experience', title: '경력', content: experience.filter((e) => e.company).map((exp) => (
           <div key={exp.id} style={{ marginBottom: 10 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ fontWeight: 600 }}>{exp.position} — {exp.company}</span>
-              <span style={s.muted}>{exp.startDate} – {exp.current ? 'Present' : exp.endDate}</span>
+              <span style={s.muted}>{exp.startDate} – {exp.current ? '현재' : exp.endDate}</span>
             </div>
             {exp.description && <div style={s.sub}>{exp.description}</div>}
           </div>
         ))},
-        projects.some((p) => p.title) && { id: 'projects', title: 'Projects', content: projects.filter((p) => p.title).map((proj) => (
+        projects.some((p) => p.title) && { id: 'projects', title: '프로젝트', content: projects.filter((p) => p.title).map((proj) => (
           <div key={proj.id} style={{ marginBottom: 8 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ fontWeight: 600 }}>{proj.title} — {proj.role}</span>
-              <span style={s.muted}>{proj.startDate} – {proj.current ? 'Present' : proj.endDate}</span>
+              <span style={s.muted}>{proj.startDate} – {proj.current ? '현재' : proj.endDate}</span>
             </div>
             {proj.technologies && <div style={{ ...s.muted, fontSize: 9 }}>{proj.technologies}</div>}
             {proj.description && <div style={s.sub}>{proj.description}</div>}
           </div>
         ))},
-        awards.some((a) => a.title) && { id: 'awards', title: 'Awards & Scholarships', content: awards.filter((a) => a.title).map((a) => (
+        awards.some((a) => a.title) && { id: 'awards', title: '수상 및 장학', content: awards.filter((a) => a.title).map((a) => (
           <div key={a.id} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
             <div><span style={{ fontWeight: 600 }}>{a.title}</span><span style={{ ...s.sub, marginLeft: 6 }}>— {a.organization}</span></div>
             <span style={s.muted}>{a.date}</span>
           </div>
         ))},
-        certificates.some((c) => c.name) && { id: 'certificates', title: 'Certificates', content: (
+        certificates.some((c) => c.name) && { id: 'certificates', title: '자격증', content: (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px' }}>
             {certificates.filter((c) => c.name).map((cert) => (
               <span key={cert.id} style={{ color: '#374151' }}>{cert.name}{cert.score ? ` (${cert.score})` : ''}</span>
             ))}
           </div>
         )},
-        volunteer.some((v) => v.organization) && { id: 'volunteer', title: 'Volunteer', content: volunteer.filter((v) => v.organization).map((vol) => (
+        volunteer.some((v) => v.organization) && { id: 'volunteer', title: '봉사활동', content: volunteer.filter((v) => v.organization).map((vol) => (
           <div key={vol.id} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
             <span><span style={{ fontWeight: 600 }}>{vol.role}</span> — {vol.organization}</span>
-            <span style={s.muted}>{vol.startDate} – {vol.current ? 'Present' : vol.endDate}</span>
+            <span style={s.muted}>{vol.startDate} – {vol.current ? '현재' : vol.endDate}</span>
           </div>
         ))},
-        publications.some((p) => p.title) && { id: 'publications', title: 'Publications', content: publications.filter((p) => p.title).map((pub) => (
+        publications.some((p) => p.title) && { id: 'publications', title: '논문 및 출판', content: publications.filter((p) => p.title).map((pub) => (
           <div key={pub.id} style={{ marginBottom: 8 }}>
             <div style={{ fontWeight: 600 }}>{pub.title}</div>
             <div style={s.sub}>{pub.publisher} · {pub.date}{pub.authors ? ` · ${pub.authors}` : ''}</div>
           </div>
         ))},
-        skills.length > 0 && { id: 'skills', title: 'Skills', content: (
+        skills.length > 0 && { id: 'skills', title: '보유 기술', content: (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 8px' }}>
             {skills.map((sk) => (
-              <span key={sk.id} style={{ padding: '2px 8px', border: `1px solid ${cfg.accent}`, borderRadius: 2, color: '#374151', fontSize: 10 }}>{sk.name || 'Skill'}</span>
+              <span key={sk.id} style={{ padding: '2px 8px', border: `1px solid ${cfg.accent}`, borderRadius: 2, color: '#374151', fontSize: 10 }}>{sk.name || '기술'}</span>
             ))}
           </div>
         )},
@@ -677,25 +677,25 @@ function MinimalVariant({ accent, light, personal, education, experience, skills
 
       <div style={s.col(24)}>
         {education.some((e) => e.institution) && <div style={wrap}>
-          {sec('Education')}
+          {sec('학력')}
           <div style={s.col(10)}>
             {education.filter((e) => e.institution).map((edu) => (
               <div key={edu.id}>
                 <div style={{ fontWeight: 500, color: '#1f2937' }}>{edu.institution}</div>
-                <div style={s.sub}>{edu.degree}{edu.field && `, ${edu.field}`} · {edu.startDate}–{edu.endDate || 'Present'}</div>
-                {edu.gpa && <div style={s.muted}>GPA: {edu.gpa}</div>}
+                <div style={s.sub}>{edu.degree}{edu.field && `, ${edu.field}`} · {edu.startDate}–{edu.endDate || '현재'}</div>
+                {edu.gpa && <div style={s.muted}>학점: {edu.gpa}</div>}
               </div>
             ))}
           </div>
         </div>}
 
         {experience.some((e) => e.company) && <div style={wrap}>
-          {sec('Experience')}
+          {sec('경력')}
           <div style={s.col(12)}>
             {experience.filter((e) => e.company).map((exp) => (
               <div key={exp.id}>
                 <div style={{ fontWeight: 500, color: '#1f2937' }}>{exp.position}</div>
-                <div style={s.sub}>{exp.company} · {exp.startDate}–{exp.current ? 'Present' : exp.endDate}</div>
+                <div style={s.sub}>{exp.company} · {exp.startDate}–{exp.current ? '현재' : exp.endDate}</div>
                 {exp.description && <div style={{ ...s.sub, marginTop: 2 }}>{exp.description}</div>}
               </div>
             ))}
@@ -703,12 +703,12 @@ function MinimalVariant({ accent, light, personal, education, experience, skills
         </div>}
 
         {projects.some((p) => p.title) && <div style={wrap}>
-          {sec('Projects')}
+          {sec('프로젝트')}
           <div style={s.col(10)}>
             {projects.filter((p) => p.title).map((proj) => (
               <div key={proj.id}>
                 <div style={{ fontWeight: 500, color: '#1f2937' }}>{proj.title}</div>
-                <div style={s.sub}>{proj.role} · {proj.startDate}–{proj.current ? 'Present' : proj.endDate}</div>
+                <div style={s.sub}>{proj.role} · {proj.startDate}–{proj.current ? '현재' : proj.endDate}</div>
                 {proj.technologies && <div style={s.muted}>{proj.technologies}</div>}
                 {proj.description && <div style={s.sub}>{proj.description}</div>}
               </div>
@@ -717,7 +717,7 @@ function MinimalVariant({ accent, light, personal, education, experience, skills
         </div>}
 
         {awards.some((a) => a.title) && <div style={wrap}>
-          {sec('Awards & Scholarships')}
+          {sec('수상 및 장학')}
           <div style={s.col(6)}>
             {awards.filter((a) => a.title).map((a) => (
               <div key={a.id}>
@@ -729,24 +729,24 @@ function MinimalVariant({ accent, light, personal, education, experience, skills
         </div>}
 
         {certificates.some((c) => c.name) && <div style={wrap}>
-          {sec('Certificates')}
+          {sec('자격증')}
           <div style={s.sub}>{certificates.filter((c) => c.name).map((c) => `${c.name}${c.score ? ` (${c.score})` : ''}`).join(' · ')}</div>
         </div>}
 
         {volunteer.some((v) => v.organization) && <div style={wrap}>
-          {sec('Volunteer')}
+          {sec('봉사활동')}
           <div style={s.col(6)}>
             {volunteer.filter((v) => v.organization).map((vol) => (
               <div key={vol.id}>
                 <span style={{ fontWeight: 500, color: '#1f2937' }}>{vol.role}</span>
-                <span style={s.sub}> · {vol.organization} · {vol.startDate}–{vol.current ? 'Present' : vol.endDate}</span>
+                <span style={s.sub}> · {vol.organization} · {vol.startDate}–{vol.current ? '현재' : vol.endDate}</span>
               </div>
             ))}
           </div>
         </div>}
 
         {publications.some((p) => p.title) && <div style={wrap}>
-          {sec('Publications')}
+          {sec('논문 및 출판')}
           <div style={s.col(8)}>
             {publications.filter((p) => p.title).map((pub) => (
               <div key={pub.id}>
@@ -758,7 +758,7 @@ function MinimalVariant({ accent, light, personal, education, experience, skills
         </div>}
 
         {skills.length > 0 && <div style={wrap}>
-          {sec('Skills')}
+          {sec('보유 기술')}
           <div style={s.sub}>{skills.map((sk) => sk.name).filter(Boolean).join(' · ')}</div>
         </div>}
       </div>
@@ -796,7 +796,7 @@ function SidebarTemplate({ accent, gradient, personal, education, experience, sk
         </div>
 
         {/* Contact */}
-        {sh('Contact')}
+        {sh('연락처')}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 10, opacity: 0.9 }}>
           {personal.email && <span>✉ {personal.email}</span>}
           {personal.phone && <span>☎ {personal.phone}</span>}
@@ -807,7 +807,7 @@ function SidebarTemplate({ accent, gradient, personal, education, experience, sk
 
         {/* Skills */}
         {skills.length > 0 && <>
-          {sh('Skills')}
+          {sh('보유 기술')}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {skills.map((sk) => (
               <div key={sk.id}>
@@ -825,7 +825,7 @@ function SidebarTemplate({ accent, gradient, personal, education, experience, sk
 
         {/* Certs */}
         {certificates.some((c) => c.name) && <>
-          {sh('Certificates')}
+          {sh('자격증')}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 10, opacity: 0.9 }}>
             {certificates.filter((c) => c.name).map((cert) => (
               <div key={cert.id}>{cert.name}{cert.score ? ` · ${cert.score}` : ''}</div>
@@ -835,7 +835,7 @@ function SidebarTemplate({ accent, gradient, personal, education, experience, sk
 
         {/* Awards */}
         {awards.some((a) => a.title) && <>
-          {sh('Awards')}
+          {sh('수상')}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 10, opacity: 0.9 }}>
             {awards.filter((a) => a.title).map((a) => (
               <div key={a.id}>{a.title}</div>
@@ -847,13 +847,13 @@ function SidebarTemplate({ accent, gradient, personal, education, experience, sk
       {/* Main content */}
       <div style={{ flex: 1, padding: '32px 28px', background: '#fff', display: 'flex', flexDirection: 'column', gap: 0 }}>
         {education.some((e) => e.institution) && <>
-          {rh('Education')}
+          {rh('학력')}
           <div style={s.col(10)}>
             {education.filter((e) => e.institution).map((edu) => (
               <div key={edu.id}>
                 <div style={s.row()}>
                   <div><div style={s.bold}>{edu.institution}</div><div style={s.sub}>{edu.degree}{edu.field && ` — ${edu.field}`}</div></div>
-                  <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{edu.startDate} — {edu.endDate || 'Present'}</span>
+                  <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{edu.startDate} — {edu.endDate || '현재'}</span>
                 </div>
               </div>
             ))}
@@ -861,13 +861,13 @@ function SidebarTemplate({ accent, gradient, personal, education, experience, sk
         </>}
 
         {experience.some((e) => e.company) && <>
-          {rh('Experience')}
+          {rh('경력')}
           <div style={s.col(12)}>
             {experience.filter((e) => e.company).map((exp) => (
               <div key={exp.id}>
                 <div style={s.row()}>
                   <div><div style={s.bold}>{exp.position}</div><div style={s.sub}>{exp.company}</div></div>
-                  <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{exp.startDate} — {exp.current ? 'Present' : exp.endDate}</span>
+                  <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{exp.startDate} — {exp.current ? '현재' : exp.endDate}</span>
                 </div>
                 {exp.description && <div style={{ ...s.sub, marginTop: 4 }}>{exp.description}</div>}
               </div>
@@ -876,13 +876,13 @@ function SidebarTemplate({ accent, gradient, personal, education, experience, sk
         </>}
 
         {projects.some((p) => p.title) && <>
-          {rh('Projects')}
+          {rh('프로젝트')}
           <div style={s.col(10)}>
             {projects.filter((p) => p.title).map((proj) => (
               <div key={proj.id}>
                 <div style={s.row()}>
                   <div><div style={s.bold}>{proj.title}</div><div style={s.sub}>{proj.role}{proj.technologies ? ` · ${proj.technologies}` : ''}</div></div>
-                  <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{proj.startDate}{proj.endDate || proj.current ? ` — ${proj.current ? 'Present' : proj.endDate}` : ''}</span>
+                  <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{proj.startDate}{proj.endDate || proj.current ? ` — ${proj.current ? '현재' : proj.endDate}` : ''}</span>
                 </div>
                 {proj.description && <div style={{ ...s.sub, marginTop: 4 }}>{proj.description}</div>}
               </div>
@@ -891,19 +891,19 @@ function SidebarTemplate({ accent, gradient, personal, education, experience, sk
         </>}
 
         {volunteer.some((v) => v.organization) && <>
-          {rh('Volunteer')}
+          {rh('봉사활동')}
           <div style={s.col(8)}>
             {volunteer.filter((v) => v.organization).map((vol) => (
               <div key={vol.id} style={s.row()}>
                 <div><div style={s.bold}>{vol.role}</div><div style={s.sub}>{vol.organization}</div></div>
-                <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{vol.startDate} — {vol.current ? 'Present' : vol.endDate}</span>
+                <span style={{ ...s.muted, whiteSpace: 'nowrap', marginLeft: 8 }}>{vol.startDate} — {vol.current ? '현재' : vol.endDate}</span>
               </div>
             ))}
           </div>
         </>}
 
         {publications.some((p) => p.title) && <>
-          {rh('Publications')}
+          {rh('논문 및 출판')}
           <div style={s.col(8)}>
             {publications.filter((p) => p.title).map((pub) => (
               <div key={pub.id}>
@@ -955,7 +955,7 @@ function DarkTemplate({ accent, personal, education, experience, skills, awards,
       <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr', gap: 0 }}>
         {/* Left */}
         <div style={{ background: CARD, padding: '20px 20px 32px', borderRight: '1px solid #1e1e3a' }}>
-          {sh('Skills')}
+          {sh('보유 기술')}
           <div style={s.col(8)}>
             {skills.map((sk) => (
               <div key={sk.id}>
@@ -970,13 +970,13 @@ function DarkTemplate({ accent, personal, education, experience, skills, awards,
             ))}
           </div>
           {certificates.some((c) => c.name) && <>
-            {sh('Certs')}
+            {sh('자격증')}
             <div style={{ ...s.col(4), color: SUB, fontSize: 10 }}>
               {certificates.filter((c) => c.name).map((cert) => <div key={cert.id}>{cert.name}</div>)}
             </div>
           </>}
           {awards.some((a) => a.title) && <>
-            {sh('Awards')}
+            {sh('수상')}
             <div style={{ ...s.col(4), color: SUB, fontSize: 10 }}>
               {awards.filter((a) => a.title).map((a) => <div key={a.id}>{a.title}</div>)}
             </div>
@@ -986,39 +986,39 @@ function DarkTemplate({ accent, personal, education, experience, skills, awards,
         {/* Right */}
         <div style={{ padding: '20px 24px 32px', display: 'flex', flexDirection: 'column' }}>
           {education.some((e) => e.institution) && <>
-            {sh('Education')}
+            {sh('학력')}
             <div style={s.col(10)}>
               {education.filter((e) => e.institution).map((edu) => (
                 <div key={edu.id}>
-                  <div style={s.row()}><div><div style={{ fontWeight: 600, color: TXT }}>{edu.institution}</div><div style={{ color: SUB }}>{edu.degree}{edu.field && ` — ${edu.field}`}</div></div><span style={{ color: MUT, whiteSpace: 'nowrap', marginLeft: 8 }}>{edu.startDate} — {edu.endDate || 'Present'}</span></div>
+                  <div style={s.row()}><div><div style={{ fontWeight: 600, color: TXT }}>{edu.institution}</div><div style={{ color: SUB }}>{edu.degree}{edu.field && ` — ${edu.field}`}</div></div><span style={{ color: MUT, whiteSpace: 'nowrap', marginLeft: 8 }}>{edu.startDate} — {edu.endDate || '현재'}</span></div>
                 </div>
               ))}
             </div>
           </>}
           {experience.some((e) => e.company) && <>
-            {sh('Experience')}
+            {sh('경력')}
             <div style={s.col(12)}>
               {experience.filter((e) => e.company).map((exp) => (
                 <div key={exp.id}>
-                  <div style={s.row()}><div><div style={{ fontWeight: 600, color: TXT }}>{exp.position}</div><div style={{ color: SUB }}>{exp.company}</div></div><span style={{ color: MUT, whiteSpace: 'nowrap', marginLeft: 8 }}>{exp.startDate} — {exp.current ? 'Present' : exp.endDate}</span></div>
+                  <div style={s.row()}><div><div style={{ fontWeight: 600, color: TXT }}>{exp.position}</div><div style={{ color: SUB }}>{exp.company}</div></div><span style={{ color: MUT, whiteSpace: 'nowrap', marginLeft: 8 }}>{exp.startDate} — {exp.current ? '현재' : exp.endDate}</span></div>
                   {exp.description && <div style={{ color: SUB, marginTop: 4 }}>{exp.description}</div>}
                 </div>
               ))}
             </div>
           </>}
           {projects.some((p) => p.title) && <>
-            {sh('Projects')}
+            {sh('프로젝트')}
             <div style={s.col(10)}>
               {projects.filter((p) => p.title).map((proj) => (
                 <div key={proj.id}>
-                  <div style={s.row()}><div><div style={{ fontWeight: 600, color: TXT }}>{proj.title}</div><div style={{ color: SUB }}>{proj.role}{proj.technologies ? ` · ${proj.technologies}` : ''}</div></div><span style={{ color: MUT, whiteSpace: 'nowrap', marginLeft: 8 }}>{proj.startDate}{proj.current ? ' — Present' : proj.endDate ? ` — ${proj.endDate}` : ''}</span></div>
+                  <div style={s.row()}><div><div style={{ fontWeight: 600, color: TXT }}>{proj.title}</div><div style={{ color: SUB }}>{proj.role}{proj.technologies ? ` · ${proj.technologies}` : ''}</div></div><span style={{ color: MUT, whiteSpace: 'nowrap', marginLeft: 8 }}>{proj.startDate}{proj.current ? ' — 현재' : proj.endDate ? ` — ${proj.endDate}` : ''}</span></div>
                   {proj.description && <div style={{ color: SUB, marginTop: 4 }}>{proj.description}</div>}
                 </div>
               ))}
             </div>
           </>}
           {publications.some((p) => p.title) && <>
-            {sh('Publications')}
+            {sh('논문 및 출판')}
             <div style={s.col(8)}>
               {publications.filter((p) => p.title).map((pub) => (
                 <div key={pub.id}><div style={{ fontWeight: 600, color: TXT }}>{pub.title}</div><div style={{ color: SUB }}>{pub.publisher} · {pub.date}</div></div>
@@ -1054,7 +1054,7 @@ function TechTemplate({ accent, personal, education, experience, skills, awards,
       <div style={{ display: 'grid', gridTemplateColumns: '190px 1fr', gap: 0 }}>
         {/* Left */}
         <div style={{ background: CARD, borderRight: `1px solid #30363d`, padding: '20px 16px 32px' }}>
-          <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: YLW }}>tech_stack</span></div>
+          <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: YLW }}>보유 기술</span></div>
           <div style={s.col(6)}>
             {skills.map((sk) => (
               <div key={sk.id} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -1065,13 +1065,13 @@ function TechTemplate({ accent, personal, education, experience, skills, awards,
             ))}
           </div>
           {certificates.some((c) => c.name) && <>
-            <div style={{ color: MUT, fontSize: 9, marginTop: 16, marginBottom: 8 }}>{'// '}<span style={{ color: YLW }}>certs</span></div>
+            <div style={{ color: MUT, fontSize: 9, marginTop: 16, marginBottom: 8 }}>{'// '}<span style={{ color: YLW }}>자격증</span></div>
             <div style={{ ...s.col(4), fontSize: 10 }}>
               {certificates.filter((c) => c.name).map((cert) => <div key={cert.id} style={{ color: ACC }}>{cert.name}</div>)}
             </div>
           </>}
           {awards.some((a) => a.title) && <>
-            <div style={{ color: MUT, fontSize: 9, marginTop: 16, marginBottom: 8 }}>{'// '}<span style={{ color: YLW }}>awards</span></div>
+            <div style={{ color: MUT, fontSize: 9, marginTop: 16, marginBottom: 8 }}>{'// '}<span style={{ color: YLW }}>수상</span></div>
             <div style={{ ...s.col(4), fontSize: 10 }}>
               {awards.filter((a) => a.title).map((a) => <div key={a.id} style={{ color: TXT }}>🏆 {a.title}</div>)}
             </div>
@@ -1081,26 +1081,26 @@ function TechTemplate({ accent, personal, education, experience, skills, awards,
         {/* Right */}
         <div style={{ padding: '20px 24px 32px' }}>
           {education.some((e) => e.institution) && <>
-            <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: GRN }}>education</span></div>
+            <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: GRN }}>학력</span></div>
             <div style={{ ...s.col(10), marginBottom: 16 }}>
               {education.filter((e) => e.institution).map((edu) => (
                 <div key={edu.id} style={{ background: CARD, padding: '8px 12px', borderRadius: 6, border: '1px solid #30363d' }}>
                   <div style={{ color: ACC, fontWeight: 600 }}>{edu.institution}</div>
                   <div style={{ color: TXT, fontSize: 10 }}>{edu.degree}{edu.field && ` / ${edu.field}`}</div>
-                  <div style={{ color: MUT, fontSize: 9 }}>{edu.startDate} → {edu.endDate || 'present'}{edu.gpa ? ` · GPA ${edu.gpa}` : ''}</div>
+                  <div style={{ color: MUT, fontSize: 9 }}>{edu.startDate} → {edu.endDate || '현재'}{edu.gpa ? ` · 학점 ${edu.gpa}` : ''}</div>
                 </div>
               ))}
             </div>
           </>}
 
           {experience.some((e) => e.company) && <>
-            <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: GRN }}>work_experience</span></div>
+            <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: GRN }}>경력</span></div>
             <div style={{ ...s.col(10), marginBottom: 16 }}>
               {experience.filter((e) => e.company).map((exp) => (
                 <div key={exp.id} style={{ background: CARD, padding: '8px 12px', borderRadius: 6, border: '1px solid #30363d' }}>
                   <div style={{ color: ACC, fontWeight: 600 }}>{exp.position}</div>
                   <div style={{ color: GRN, fontSize: 10 }}>{exp.company}</div>
-                  <div style={{ color: MUT, fontSize: 9 }}>{exp.startDate} → {exp.current ? 'present' : exp.endDate}</div>
+                  <div style={{ color: MUT, fontSize: 9 }}>{exp.startDate} → {exp.current ? '현재' : exp.endDate}</div>
                   {exp.description && <div style={{ color: TXT, fontSize: 10, marginTop: 4 }}>{exp.description}</div>}
                 </div>
               ))}
@@ -1108,12 +1108,12 @@ function TechTemplate({ accent, personal, education, experience, skills, awards,
           </>}
 
           {projects.some((p) => p.title) && <>
-            <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: GRN }}>projects</span></div>
+            <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: GRN }}>프로젝트</span></div>
             <div style={{ ...s.col(8), marginBottom: 16 }}>
               {projects.filter((p) => p.title).map((proj) => (
                 <div key={proj.id} style={{ background: CARD, padding: '8px 12px', borderRadius: 6, border: '1px solid #30363d' }}>
                   <div style={{ color: YLW, fontWeight: 600 }}>{proj.title}</div>
-                  <div style={{ color: MUT, fontSize: 9 }}>{proj.role} · {proj.startDate}{proj.current ? ' → present' : proj.endDate ? ` → ${proj.endDate}` : ''}</div>
+                  <div style={{ color: MUT, fontSize: 9 }}>{proj.role} · {proj.startDate}{proj.current ? ' → 현재' : proj.endDate ? ` → ${proj.endDate}` : ''}</div>
                   {proj.technologies && <div style={{ color: ACC, fontSize: 9 }}>[{proj.technologies}]</div>}
                   {proj.description && <div style={{ color: TXT, fontSize: 10, marginTop: 4 }}>{proj.description}</div>}
                   {proj.url && <div style={{ color: GRN, fontSize: 9, marginTop: 2 }}>{proj.url}</div>}
@@ -1123,7 +1123,7 @@ function TechTemplate({ accent, personal, education, experience, skills, awards,
           </>}
 
           {publications.some((p) => p.title) && <>
-            <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: GRN }}>publications</span></div>
+            <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: GRN }}>논문 및 출판</span></div>
             <div style={{ ...s.col(6), marginBottom: 16 }}>
               {publications.filter((p) => p.title).map((pub) => (
                 <div key={pub.id} style={{ background: CARD, padding: '8px 12px', borderRadius: 6, border: '1px solid #30363d' }}>
@@ -1135,7 +1135,7 @@ function TechTemplate({ accent, personal, education, experience, skills, awards,
           </>}
 
           {volunteer.some((v) => v.organization) && <>
-            <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: GRN }}>volunteer</span></div>
+            <div style={{ color: MUT, fontSize: 9, marginBottom: 8 }}>{'// '}<span style={{ color: GRN }}>봉사활동</span></div>
             <div style={s.col(6)}>
               {volunteer.filter((v) => v.organization).map((vol) => (
                 <div key={vol.id} style={{ color: TXT, fontSize: 10 }}>❤ {vol.role} @ {vol.organization}</div>
@@ -1173,7 +1173,7 @@ function AcademicTemplate({ accent, personal, education, experience, skills, awa
 
       {/* Publications first in Academic */}
       {publications.some((p) => p.title) && <>
-        {sec('Publications & Research')}
+        {sec('논문 및 연구')}
         <div style={s.col(10)}>
           {publications.filter((p) => p.title).map((pub, i) => (
             <div key={pub.id}>
@@ -1188,23 +1188,23 @@ function AcademicTemplate({ accent, personal, education, experience, skills, awa
       </>}
 
       {education.some((e) => e.institution) && <>
-        {sec('Education')}
+        {sec('학력')}
         <div style={s.col(12)}>
           {education.filter((e) => e.institution).map((edu) => (
             <div key={edu.id} style={s.row()}>
               <div>
-                <div style={{ fontWeight: 700 }}>{edu.degree}{edu.field && ` in ${edu.field}`}</div>
+                <div style={{ fontWeight: 700 }}>{edu.degree}{edu.field && ` · ${edu.field}`}</div>
                 <div style={{ fontStyle: 'italic', color: '#374151' }}>{edu.institution}</div>
-                {edu.gpa && <div style={{ color: '#6b7280', fontFamily: 'sans-serif', fontSize: 10 }}>GPA: {edu.gpa}</div>}
+                {edu.gpa && <div style={{ color: '#6b7280', fontFamily: 'sans-serif', fontSize: 10 }}>학점: {edu.gpa}</div>}
               </div>
-              <div style={{ color: '#6b7280', whiteSpace: 'nowrap', marginLeft: 16, fontFamily: 'sans-serif', fontSize: 10 }}>{edu.startDate} – {edu.endDate || 'Present'}</div>
+              <div style={{ color: '#6b7280', whiteSpace: 'nowrap', marginLeft: 16, fontFamily: 'sans-serif', fontSize: 10 }}>{edu.startDate} – {edu.endDate || '현재'}</div>
             </div>
           ))}
         </div>
       </>}
 
       {experience.some((e) => e.company) && <>
-        {sec('Research & Work Experience')}
+        {sec('연구 및 경력')}
         <div style={s.col(12)}>
           {experience.filter((e) => e.company).map((exp) => (
             <div key={exp.id} style={s.row()}>
@@ -1213,14 +1213,14 @@ function AcademicTemplate({ accent, personal, education, experience, skills, awa
                 <div style={{ fontStyle: 'italic', color: '#374151' }}>{exp.company}</div>
                 {exp.description && <div style={{ color: '#6b7280' }}>{exp.description}</div>}
               </div>
-              <div style={{ color: '#6b7280', whiteSpace: 'nowrap', marginLeft: 16, fontFamily: 'sans-serif', fontSize: 10 }}>{exp.startDate} – {exp.current ? 'Present' : exp.endDate}</div>
+              <div style={{ color: '#6b7280', whiteSpace: 'nowrap', marginLeft: 16, fontFamily: 'sans-serif', fontSize: 10 }}>{exp.startDate} – {exp.current ? '현재' : exp.endDate}</div>
             </div>
           ))}
         </div>
       </>}
 
       {awards.some((a) => a.title) && <>
-        {sec('Honors & Awards')}
+        {sec('수상')}
         <div style={s.col(8)}>
           {awards.filter((a) => a.title).map((a) => (
             <div key={a.id} style={s.row()}>
@@ -1232,13 +1232,13 @@ function AcademicTemplate({ accent, personal, education, experience, skills, awa
       </>}
 
       {projects.some((p) => p.title) && <>
-        {sec('Projects')}
+        {sec('프로젝트')}
         <div style={s.col(10)}>
           {projects.filter((p) => p.title).map((proj) => (
             <div key={proj.id}>
               <div style={s.row()}>
                 <div><span style={{ fontWeight: 600 }}>{proj.title}</span><span style={{ fontStyle: 'italic', color: '#6b7280', marginLeft: 6 }}>({proj.role})</span></div>
-                <span style={{ color: '#6b7280', whiteSpace: 'nowrap', marginLeft: 16, fontFamily: 'sans-serif', fontSize: 10 }}>{proj.startDate} – {proj.current ? 'Present' : proj.endDate}</span>
+                <span style={{ color: '#6b7280', whiteSpace: 'nowrap', marginLeft: 16, fontFamily: 'sans-serif', fontSize: 10 }}>{proj.startDate} – {proj.current ? '현재' : proj.endDate}</span>
               </div>
               {proj.description && <div style={{ color: '#6b7280' }}>{proj.description}</div>}
             </div>
@@ -1247,7 +1247,7 @@ function AcademicTemplate({ accent, personal, education, experience, skills, awa
       </>}
 
       {certificates.some((c) => c.name) && <>
-        {sec('Certifications')}
+        {sec('자격증')}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 24px', fontFamily: 'sans-serif' }}>
           {certificates.filter((c) => c.name).map((cert) => (
             <span key={cert.id}>{cert.name}{cert.score ? ` (${cert.score})` : ''} <span style={{ color: '#6b7280' }}>— {cert.issuer}, {cert.date}</span></span>
@@ -1256,15 +1256,15 @@ function AcademicTemplate({ accent, personal, education, experience, skills, awa
       </>}
 
       {skills.length > 0 && <>
-        {sec('Skills & Expertise')}
+        {sec('전문 분야 및 기술')}
         <div style={{ fontFamily: 'sans-serif' }}>{skills.map((sk) => sk.name).filter(Boolean).join(' · ')}</div>
       </>}
 
       {volunteer.some((v) => v.organization) && <>
-        {sec('Service & Outreach')}
+        {sec('봉사 및 대외활동')}
         <div style={s.col(6)}>
           {volunteer.filter((v) => v.organization).map((vol) => (
-            <div key={vol.id}><span style={{ fontWeight: 600 }}>{vol.role}</span><span style={{ fontStyle: 'italic', color: '#6b7280', marginLeft: 6 }}>— {vol.organization}, {vol.startDate}–{vol.current ? 'Present' : vol.endDate}</span></div>
+            <div key={vol.id}><span style={{ fontWeight: 600 }}>{vol.role}</span><span style={{ fontStyle: 'italic', color: '#6b7280', marginLeft: 6 }}>— {vol.organization}, {vol.startDate}–{vol.current ? '현재' : vol.endDate}</span></div>
           ))}
         </div>
       </>}
@@ -1302,7 +1302,7 @@ function CompactTemplate({ accent, personal, education, experience, skills, awar
       <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: 16, paddingTop: 2 }}>
         {/* Left compact */}
         <div>
-          {sec('Skills')}
+          {sec('보유 기술')}
           <div style={s.col(3)}>
             {skills.map((sk) => (
               <div key={sk.id} style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -1312,7 +1312,7 @@ function CompactTemplate({ accent, personal, education, experience, skills, awar
             ))}
           </div>
           {certificates.some((c) => c.name) && <>
-            {sec('Certs')}
+            {sec('자격증')}
             <div style={s.col(2)}>
               {certificates.filter((c) => c.name).map((cert) => (
                 <div key={cert.id} style={{ color: '#374151' }}>{cert.name}{cert.score ? ` (${cert.score})` : ''}</div>
@@ -1320,7 +1320,7 @@ function CompactTemplate({ accent, personal, education, experience, skills, awar
             </div>
           </>}
           {awards.some((a) => a.title) && <>
-            {sec('Awards')}
+            {sec('수상')}
             <div style={s.col(2)}>
               {awards.filter((a) => a.title).map((a) => (
                 <div key={a.id}><div style={{ color: '#374151' }}>{a.title}</div><div style={{ color: '#9ca3af', fontSize: 8 }}>{a.organization} · {a.date}</div></div>
@@ -1328,7 +1328,7 @@ function CompactTemplate({ accent, personal, education, experience, skills, awar
             </div>
           </>}
           {volunteer.some((v) => v.organization) && <>
-            {sec('Volunteer')}
+            {sec('봉사활동')}
             <div style={s.col(2)}>
               {volunteer.filter((v) => v.organization).map((vol) => (
                 <div key={vol.id}><div style={{ color: '#374151' }}>{vol.role}</div><div style={{ color: '#9ca3af', fontSize: 8 }}>{vol.organization}</div></div>
@@ -1340,24 +1340,24 @@ function CompactTemplate({ accent, personal, education, experience, skills, awar
         {/* Right compact */}
         <div>
           {education.some((e) => e.institution) && <>
-            {sec('Education')}
+            {sec('학력')}
             <div style={s.col(4)}>
               {education.filter((e) => e.institution).map((edu) => (
                 <div key={edu.id} style={s.row()}>
-                  <div><div style={{ fontWeight: 600, color: '#1f2937' }}>{edu.institution}</div><div style={{ color: '#6b7280' }}>{edu.degree}{edu.field && ` · ${edu.field}`}{edu.gpa ? ` · GPA ${edu.gpa}` : ''}</div></div>
-                  <span style={{ color: '#9ca3af', whiteSpace: 'nowrap', marginLeft: 6, fontSize: 9 }}>{edu.startDate}–{edu.endDate || 'Now'}</span>
+                  <div><div style={{ fontWeight: 600, color: '#1f2937' }}>{edu.institution}</div><div style={{ color: '#6b7280' }}>{edu.degree}{edu.field && ` · ${edu.field}`}{edu.gpa ? ` · 학점 ${edu.gpa}` : ''}</div></div>
+                  <span style={{ color: '#9ca3af', whiteSpace: 'nowrap', marginLeft: 6, fontSize: 9 }}>{edu.startDate}–{edu.endDate || '현재'}</span>
                 </div>
               ))}
             </div>
           </>}
           {experience.some((e) => e.company) && <>
-            {sec('Experience')}
+            {sec('경력')}
             <div style={s.col(5)}>
               {experience.filter((e) => e.company).map((exp) => (
                 <div key={exp.id}>
                   <div style={s.row()}>
                     <div><span style={{ fontWeight: 600, color: '#1f2937' }}>{exp.position}</span><span style={{ color: '#6b7280' }}> @ {exp.company}</span></div>
-                    <span style={{ color: '#9ca3af', whiteSpace: 'nowrap', marginLeft: 6, fontSize: 9 }}>{exp.startDate}–{exp.current ? 'Now' : exp.endDate}</span>
+                    <span style={{ color: '#9ca3af', whiteSpace: 'nowrap', marginLeft: 6, fontSize: 9 }}>{exp.startDate}–{exp.current ? '현재' : exp.endDate}</span>
                   </div>
                   {exp.description && <div style={{ color: '#6b7280', fontSize: 9 }}>{exp.description}</div>}
                 </div>
@@ -1365,13 +1365,13 @@ function CompactTemplate({ accent, personal, education, experience, skills, awar
             </div>
           </>}
           {projects.some((p) => p.title) && <>
-            {sec('Projects')}
+            {sec('프로젝트')}
             <div style={s.col(5)}>
               {projects.filter((p) => p.title).map((proj) => (
                 <div key={proj.id}>
                   <div style={s.row()}>
                     <div><span style={{ fontWeight: 600, color: '#1f2937' }}>{proj.title}</span><span style={{ color: '#6b7280' }}> · {proj.role}</span></div>
-                    <span style={{ color: '#9ca3af', whiteSpace: 'nowrap', marginLeft: 6, fontSize: 9 }}>{proj.startDate}–{proj.current ? 'Now' : proj.endDate}</span>
+                    <span style={{ color: '#9ca3af', whiteSpace: 'nowrap', marginLeft: 6, fontSize: 9 }}>{proj.startDate}–{proj.current ? '현재' : proj.endDate}</span>
                   </div>
                   {proj.technologies && <div style={{ color: '#9ca3af', fontSize: 8 }}>{proj.technologies}</div>}
                   {proj.description && <div style={{ color: '#6b7280', fontSize: 9 }}>{proj.description}</div>}
@@ -1380,7 +1380,7 @@ function CompactTemplate({ accent, personal, education, experience, skills, awar
             </div>
           </>}
           {publications.some((p) => p.title) && <>
-            {sec('Publications')}
+            {sec('논문 및 출판')}
             <div style={s.col(4)}>
               {publications.filter((p) => p.title).map((pub) => (
                 <div key={pub.id}><span style={{ fontWeight: 600, color: '#1f2937', fontStyle: 'italic' }}>{pub.title}</span><span style={{ color: '#6b7280' }}> — {pub.publisher}, {pub.date}</span></div>
